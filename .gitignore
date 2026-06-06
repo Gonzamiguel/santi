@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.vercel
+*.log
+equidad_landing_actualizada.html
+prepare.py

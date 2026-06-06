@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Equidad Love Vegan: comida vegana rica, práctica y artesanal en San Juan. Productos congelados listos para compartir." />
+  <title>Equidad Love Vegan | Tienda Vegana en San Juan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f4ead9;
+      --cream-light: #fffaf0;
+      --cream-soft: #fbf4e8;
+      --cream-dark: #e7d6bd;
+      --olive: #3f4a2f;
+      --olive-dark: #2f3823;
+      --olive-soft: #65704e;
+      --terracotta: #b76745;
+      --terracotta-dark: #9d5a3b;
+      --text: #2e261d;
+      --muted: #66584a;
+      --line: rgba(59, 43, 29, 0.11);
+      --shadow: 0 18px 60px rgba(60, 43, 29, 0.10);
+      --shadow-soft: 0 10px 36px rgba(60, 43, 29, 0.08);
+      --radius-xl: 2.5rem;
+      --radius-lg: 1.8rem;
+      --radius-md: 1.25rem;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #fff7e9 0, var(--cream) 42%, #ead8bd 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    img { width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .eyebrow {
+      color: var(--terracotta-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: var(--radius-pill);
+      padding: 14px 24px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--olive); color: var(--cream-light); }
+    .btn-primary:hover { background: var(--olive-dark); transform: translateY(-1px); }
+    .btn-light { background: var(--cream-light); color: var(--text); }
+    .btn-light:hover { background: white; transform: translateY(-1px); }
+    .btn-outline { border: 1px solid rgba(63, 74, 47, 0.25); color: var(--olive); }
+    .btn-outline:hover { background: var(--olive); color: var(--cream-light); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 234, 217, 0.90);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: grid;
+      line-height: 1;
+      gap: 6px;
+    }
+    .logo {
+      font-size: 1.52rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+    }
+    .brand small {
+      color: var(--terracotta-dark);
+      letter-spacing: 0.34em;
+      font-weight: 700;
+      font-size: 0.58rem;
+      text-align: center;
+    }
+    .links { display: flex; gap: 30px; color: #4c4035; font-size: 0.92rem; font-weight: 600; }
+    .links a:hover { color: var(--terracotta-dark); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .cart-link {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--cream-light);
+      box-shadow: 0 8px 24px rgba(60, 43, 29, 0.06);
+      border: 1px solid var(--line);
+    }
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 21px;
+      height: 21px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--terracotta);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .hero { padding: 28px 0 34px; }
+    .hero-card {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--olive);
+      min-height: 640px;
+      box-shadow: var(--shadow);
+    }
+    .hero-content {
+      padding: 80px 66px;
+      color: var(--cream-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 250, 240, 0.12);
+      color: rgba(244, 234, 217, 0.94);
+      border: 1px solid rgba(255, 250, 240, 0.22);
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    h1 {
+      max-width: 760px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(3.1rem, 6.7vw, 5.65rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+    }
+    h1 em { color: #f4dfbd; font-style: italic; }
+    .hero-content p {
+      margin-top: 26px;
+      max-width: 560px;
+      color: rgba(244, 234, 217, 0.88);
+      font-size: 1.16rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+    .hero-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 58px;
+      color: rgba(255, 250, 240, 0.82);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-benefits span { display: inline-flex; align-items: center; gap: 8px; }
+
+    .hero-img {
+      min-height: 640px;
+      background-image: linear-gradient(90deg, rgba(63,74,47,0.20), rgba(63,74,47,0.0)), url('images/img-01.png');
+      background-size: cover;
+      background-position: center;
+      clip-path: ellipse(96% 100% at 100% 50%);
+    }
+
+    .trust {
+      margin: 0 auto 46px;
+    }
+    .trust-card {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      background: rgba(255, 250, 240, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+    .trust-item h3 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .trust-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+
+    .purpose {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 76px 24px 58px;
+      text-align: center;
+    }
+    .purpose h2,
+    .section-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.35rem, 4.8vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+    }
+    .purpose p {
+      max-width: 760px;
+      margin: 26px auto 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.9;
+    }
+
+    .brand-gallery { padding: 30px 0 74px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 22px;
+    }
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 390px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      background: var(--cream-light);
+    }
+    .gallery-card.tall { min-height: 520px; }
+    .gallery-card img {
+      height: 100%;
+      object-fit: cover;
+      transition: 0.7s ease;
+    }
+    .gallery-card:hover img { transform: scale(1.045); }
+    .gallery-caption {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      right: 22px;
+      background: rgba(255, 250, 240, 0.88);
+      backdrop-filter: blur(12px);
+      border-radius: 1.2rem;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .gallery-caption strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; }
+    .gallery-caption span { color: var(--muted); font-size: 0.9rem; margin-top: 4px; display: block; }
+
+    section.products { padding: 54px 0 78px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 38px;
+    }
+    .section-head p:not(.eyebrow) {
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid.catalog { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: rgba(255,250,240,0.92);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(59, 43, 29, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img { position: relative; height: 286px; overflow: hidden; background: var(--cream-dark); }
+    .catalog .card-img { height: 218px; }
+    .card-img img { height: 100%; object-fit: cover; transition: 0.7s ease; }
+    .card:hover .card-img img { transform: scale(1.055); }
+    .badge {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 250, 240, 0.92);
+      color: #6c341f;
+      font-size: 0.70rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .catalog .card-body { padding: 20px; }
+    .category {
+      color: var(--terracotta-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .name-row { display: flex; justify-content: space-between; gap: 14px; align-items: start; }
+    .card h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.35rem; line-height: 1.15; }
+    .catalog .card h3 { font-size: 1.22rem; }
+    .price { white-space: nowrap; font-weight: 900; color: var(--terracotta-dark); }
+    .description { margin: 12px 0 22px; color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+    .card .btn { width: 100%; padding: 13px 18px; margin-top: auto; }
+
+    .story {
+      padding: 34px 0 82px;
+    }
+    .story-card {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 42px;
+      align-items: center;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 250, 240, 0.72);
+      padding: 42px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--line);
+    }
+    .story-img {
+      border-radius: 2rem;
+      overflow: hidden;
+      height: 430px;
+      background: var(--cream-dark);
+    }
+    .story-img img { height: 100%; object-fit: cover; }
+    .story-content p:not(.eyebrow) {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.85;
+      max-width: 610px;
+    }
+    .story-content .btn { margin-top: 30px; }
+
+    .wholesale { padding: 28px 0 78px; }
+    .wholesale-card {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--cream-dark);
+      box-shadow: var(--shadow-soft);
+    }
+    .wholesale-img {
+      min-height: 390px;
+      background-image: url('images/img-02.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .wholesale-content { padding: 72px 60px; }
+    .wholesale-content p:not(.eyebrow) {
+      max-width: 590px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    .wholesale-content .btn { margin-top: 32px; }
+
+    .cart-section { padding: 42px 0 90px; }
+    .cart-card {
+      display: grid;
+      grid-template-columns: 1fr 0.68fr;
+      gap: 32px;
+      background: rgba(255, 250, 240, 0.92);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(59, 43, 29, 0.05);
+    }
+    .cart-items { margin-top: 28px; display: grid; gap: 14px; }
+    .empty, .cart-item { background: var(--cream); border-radius: 1.5rem; padding: 18px; }
+    .empty { color: var(--muted); }
+    .cart-item { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+    .cart-item p:first-child { font-weight: 800; }
+    .cart-item p:last-child { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .qty { display: flex; align-items: center; gap: 12px; }
+    .qty button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream-light);
+      border: 1px solid var(--line);
+      font-size: 1.1rem;
+    }
+    .summary {
+      border-radius: var(--radius-lg);
+      background: var(--olive);
+      color: var(--cream-light);
+      padding: 30px;
+    }
+    .summary-label {
+      color: rgba(244, 234, 217, 0.74);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .total-row {
+      margin-top: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 250, 240, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+    }
+    .total-row span { color: rgba(244, 234, 217, 0.74); }
+    .total-row strong { font-size: 2rem; }
+    .summary p { color: rgba(244, 234, 217, 0.78); margin: 22px 0 28px; font-size: 0.95rem; line-height: 1.7; }
+    .summary .btn { width: 100%; }
+
+    footer { border-top: 1px solid var(--line); padding: 42px 0; background: rgba(244,234,217,0.56); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer-logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.22em; }
+    footer p { color: var(--muted); margin-top: 8px; font-size: 0.92rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; color: #4c4035; font-size: 0.94rem; font-weight: 600; }
+    .footer-links a:hover { color: var(--terracotta-dark); }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+      background: #31502e;
+      color: #fffaf0;
+      border-radius: var(--radius-pill);
+      padding: 14px 18px;
+      box-shadow: 0 12px 36px rgba(30, 44, 25, 0.24);
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fade-in { opacity: 0; transform: translateY(18px); animation: fadeIn 0.75s ease forwards; }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 1100px) {
+      .grid.catalog { grid-template-columns: repeat(3, 1fr); }
+      .trust-card { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 920px) {
+      .links { display: none; }
+      .hero-card, .wholesale-card, .cart-card, .story-card { grid-template-columns: 1fr; }
+      .hero-card { min-height: auto; }
+      .hero-content, .wholesale-content { padding: 56px 30px; }
+      .hero-img {
+        min-height: 430px;
+        clip-path: none;
+        order: -1;
+      }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-card, .gallery-card.tall { min-height: 360px; }
+      .grid, .grid.catalog { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+      .footer-inner { align-items: start; flex-direction: column; }
+      .nav-actions .btn { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .container { padding: 0 18px; }
+      .logo { font-size: 1.18rem; }
+      .brand small { font-size: 0.5rem; }
+      .nav { height: 70px; }
+      .hero { padding-top: 18px; }
+      .hero-card, .wholesale-card, .cart-card, .story-card { border-radius: 1.65rem; }
+      .hero-content { padding: 42px 24px; }
+      .hero-img { min-height: 330px; }
+      .hero-actions { flex-direction: column; }
+      .hero-benefits { margin-top: 34px; gap: 12px; flex-direction: column; }
+      .purpose { padding: 58px 18px 42px; }
+      .trust-card { grid-template-columns: 1fr; padding: 22px; }
+      .story-card, .cart-card { padding: 22px; }
+      .story-img { height: 330px; }
+      .cart-item { align-items: start; flex-direction: column; }
+      .total-row { align-items: start; flex-direction: column; }
+      .floating-whatsapp { left: 18px; right: 18px; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Equidad Love Vegan">
+        <span class="logo">EQUIDAD</span>
+        <small>LOVE VEGAN</small>
+      </a>
+      <nav class="links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#menu">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#mayoristas">Mayoristas</a>
+        <a href="#carrito">Pedido</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#carrito" class="cart-link" aria-label="Ver carrito">
+          🛒 <span id="cartCount" class="cart-count">0</span>
+        </a>
+        <a class="btn btn-primary" href="https://wa.me/5492645670300?text=Hola%20Equidad,%20quiero%20hacer%20un%20pedido.">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero container">
+      <div class="hero-card fade-in">
+        <div class="hero-content">
+          <div class="pill">🌿 Comida real, 100% vegetal</div>
+          <h1>Sabor consciente, <em>sin etiquetas.</em></h1>
+          <p>En Equidad hacemos alimentos veganos ricos, prácticos y artesanales para resolver comidas, compartir encuentros y disfrutar sin presión.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-light">Ver productos →</a>
+            <a href="https://wa.me/5492645670300?text=Hola%20Equidad,%20quiero%20hacer%20un%20pedido." class="btn btn-outline" style="color: var(--cream-light); border-color: rgba(255,250,240,0.42);">Pedir por WhatsApp 💬</a>
+          </div>
+          <div class="hero-benefits">
+            <span>🍃 100% vegano</span>
+            <span>🤎 Artesanal</span>
+            <span>❄️ Congelados</span>
+          </div>
+        </div>
+        <div class="hero-img" role="img" aria-label="Matambre vegano Equidad servido con vegetales asados"></div>
+      </div>
+    </section>
+
+    <section class="trust container" aria-label="Beneficios de Equidad">
+      <div class="trust-card">
+        <div class="trust-item">
+          <h3>Natural</h3>
+          <p>Ingredientes simples, reales y cotidianos.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Práctico</h3>
+          <p>Productos congelados listos para cocinar.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Artesanal</h3>
+          <p>Hecho con cuidado, como en casa.</p>
+        </div>
+        <div class="trust-item">
+          <h3>San Juan</h3>
+          <p>Una marca local con identidad propia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="purpose">
+      <p class="eyebrow">Nuestro propósito</p>
+      <h2>Comer vegano no tiene que sentirse como una renuncia.</h2>
+      <p>En Equidad hacemos comida rica, accesible y cotidiana para que disfrutar sea simple. Productos congelados y listos para consumir, pensados para resolver comidas, compartir encuentros y elegir distinto sin culpa, sin presión y sin etiquetas.</p>
+    </section>
+
+    <section class="brand-gallery container" aria-label="Galería de productos Equidad">
+      <div class="gallery-grid">
+        <article class="gallery-card tall">
+          <img src="images/img-01.png" alt="Matambre vegano Equidad con vegetales a la parrilla">
+          <div class="gallery-caption">
+            <strong>Matambre vegano</strong>
+            <span>Ideal para parrilla, horno o encuentros.</span>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="images/img-03.jpg" alt="Milanesas de seitan Equidad servidas en plato">
+          <div class="gallery-caption">
+            <strong>Milas de seitan</strong>
+            <span>Crocantes, abundantes y caseras.</span>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="images/img-02.jpg" alt="Bifes de seitan Equidad servidos con puré y vegetales">
+          <div class="gallery-caption">
+            <strong>Bifes de seitan</strong>
+            <span>Jugosos, sabrosos y llenos de proteína.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="menu" class="products container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Favoritos</p>
+          <h2 class="section-title">Productos destacados</h2>
+        </div>
+        <p>Opciones artesanales para freezer, mesa familiar, parrilla, picadas o comidas rápidas de todos los días.</p>
+      </div>
+      <div id="featuredGrid" class="grid"></div>
+    </section>
+
+    <section class="products container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Tienda</p>
+          <h2 class="section-title">Catálogo completo</h2>
+        </div>
+        <a href="#carrito" class="btn btn-outline">Ver carrito 🛒</a>
+      </div>
+      <div id="catalogGrid" class="grid catalog"></div>
+    </section>
+
+    <section class="story container">
+      <div class="story-card">
+        <div class="story-img">
+          <img src="images/img-04.png" alt="Packaging de milanesas veganas Equidad entre flores">
+        </div>
+        <div class="story-content">
+          <p class="eyebrow">Nuestra historia</p>
+          <h2 class="section-title">Un proyecto nacido para hacer más fácil comer rico y vegetal.</h2>
+          <p>Equidad nace en San Juan con una idea simple: acercar opciones veganas de calidad, con sabor real y pensadas para la vida cotidiana. No buscamos imponer una forma de comer; buscamos que elegir distinto también sea práctico, rico y compartible.</p>
+          <a href="https://www.instagram.com/equidad.lovevegan?hl=es" class="btn btn-primary">Conocé nuestro Instagram →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mayoristas" class="wholesale container">
+      <div class="wholesale-card">
+        <div class="wholesale-img" role="img" aria-label="Bifes de seitan Equidad para comercios y distribuidores"></div>
+        <div class="wholesale-content">
+          <p class="eyebrow">Venta mayorista</p>
+          <h2 class="section-title">¿Sos comercio o distribuidor?</h2>
+          <p>Sumá productos veganos ricos, prácticos y de alta rotación a tu dietética, almacén, cafetería o punto de venta. Tenemos opciones congeladas listas para compartir.</p>
+          <a class="btn btn-primary" href="https://wa.me/5492645670300?text=Hola%20Equidad,%20quiero%20solicitar%20el%20cat%C3%A1logo%20mayorista.">Solicitar catálogo 💬</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="carrito" class="cart-section container">
+      <div class="cart-card">
+        <div>
+          <p class="eyebrow">Pedido</p>
+          <h2 class="section-title">Tu carrito</h2>
+          <div id="cartItems" class="cart-items"></div>
+        </div>
+        <aside class="summary">
+          <div class="summary-label">Resumen</div>
+          <div class="total-row">
+            <span>Total estimado</span>
+            <strong id="cartTotal">$0</strong>
+          </div>
+          <p>Finalizá el pedido por WhatsApp. Luego confirmamos disponibilidad, retiro o envío y medios de pago.</p>
+          <a id="whatsappOrder" class="btn btn-light" href="https://wa.me/5492645670300?text=Hola%20Equidad,%20quiero%20hacer%20un%20pedido.">Pedir por WhatsApp 💬</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-logo">EQUIDAD</div>
+        <p>Comida rica, práctica y lista para compartir.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/equidad.lovevegan?hl=es">Instagram</a>
+        <a href="https://wa.me/5492645670300">WhatsApp</a>
+        <span>San Juan, Argentina</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/5492645670300?text=Hola%20Equidad,%20quiero%20hacer%20un%20pedido.">💬 Pedí por WhatsApp</a>
+
+  <script>
+    const featuredProducts = [
+      {
+        id: 1,
+        name: "Milanesas de Seitan",
+        category: "Congelados",
+        price: 10000,
+        image: "images/img-03.jpg",
+        description: "Bandeja bisagra con 4 unidades de milanesas caseras congeladas de seitan.",
+        badge: "Favorito"
+      },
+      {
+        id: 2,
+        name: "Milanesas de Tofu",
+        category: "Congelados",
+        price: 10000,
+        image: "images/img-05.jpg",
+        description: "Bandeja bisagra con 4 unidades de milanesas caseras congeladas de tofu.",
+        badge: "Más pedido"
+      },
+      {
+        id: 3,
+        name: "Matambre Vegano",
+        category: "Congelados",
+        price: 10000,
+        image: "images/img-01.png",
+        description: "Seitan simil matambre, pensado para asado a la parrilla. Rinde 2 o 3 porciones.",
+        badge: "Asado"
+      }
+    ];
+
+    const catalogProducts = [
+      ...featuredProducts,
+      {
+        id: 4,
+        name: "Bifes de Seitan",
+        category: "Congelados",
+        price: 16000,
+        image: "images/img-02.jpg",
+        description: "Bifes de seitan simil carne, por kilo. Ideales para plancha, salteados o tacos."
+      },
+      {
+        id: 5,
+        name: "Milanesas de Seitan Pack",
+        category: "Congelados",
+        price: 10000,
+        image: "images/img-04.png",
+        description: "La opción clásica de milanesas de seitan, lista para freezer y cocina rápida."
+      }
+    ];
+
+    let cart = [];
+
+    const formatPrice = (value) => new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "ARS",
+      maximumFractionDigits: 0
+    }).format(value);
+
+    function productCard(product, compact = false) {
+      return `
+        <article class="card fade-in">
+          <div class="card-img">
+            <img src="${product.image}" alt="${product.name}">
+            ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
+          </div>
+          <div class="card-body">
+            <p class="category">${product.category}</p>
+            <div class="name-row">
+              <h3>${product.name}</h3>
+              <p class="price">${formatPrice(product.price)}</p>
+            </div>
+            <p class="description">${product.description}</p>
+            <button class="btn btn-primary" onclick="addToCart(${product.id})">Agregar al carrito 🛒</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts() {
+      document.getElementById("featuredGrid").innerHTML = featuredProducts.map(p => productCard(p)).join("");
+      document.getElementById("catalogGrid").innerHTML = catalogProducts.map(p => productCard(p, true)).join("");
+    }
+
+    function addToCart(id) {
+      const product = catalogProducts.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...product, qty: 1 });
+      renderCart();
+      document.getElementById("carrito").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function updateQty(id, delta) {
+      cart = cart.map(item => item.id === id ? { ...item, qty: item.qty + delta } : item).filter(item => item.qty > 0);
+      renderCart();
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById("cartItems");
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p class="empty">Todavía no agregaste productos. Elegí tus favoritos del menú.</p>`;
+      } else {
+        itemsEl.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <p>${item.name}</p>
+              <p>${formatPrice(item.price)} c/u</p>
+            </div>
+            <div class="qty">
+              <button onclick="updateQty(${item.id}, -1)" aria-label="Quitar una unidad">−</button>
+              <strong>${item.qty}</strong>
+              <button onclick="updateQty(${item.id}, 1)" aria-label="Agregar una unidad">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const message = cart.length
+        ? `Hola Equidad, quiero hacer este pedido:%0A${cart.map(item => `• ${item.qty} x ${item.name}`).join("%0A")}%0A%0ATotal estimado: ${formatPrice(total)}`
+        : "Hola Equidad, quiero hacer un pedido.";
+      document.getElementById("whatsappOrder").href = `https://wa.me/5492645670300?text=${message}`;
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
